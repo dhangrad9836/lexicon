@@ -25,17 +25,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Add the application source
-        if: ${{ !fileExists('src/App.tsx') }}
         run: |
-          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o /tmp/lexicon.tar.gz "https://tmpfiles.org/dl/1798399459.fa67bbc1784102bb/woAwxx4QhIwL/lexicon.tar.gz"
-          echo "e2d37faee75e0df53b7321b00b67a7219fe78b4bf2bf26c06ab35e804d782cf5  /tmp/lexicon.tar.gz" | sha256sum -c -
-          tar -xzf /tmp/lexicon.tar.gz
-          rm -f .github/workflows/bootstrap.yml
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Add Lexicon vocabulary app"
-          git push origin HEAD:main
+          if [ ! -f src/App.tsx ]; then
+            curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o /tmp/lexicon.tar.gz "https://tmpfiles.org/dl/1798399459.fa67bbc1784102bb/woAwxx4QhIwL/lexicon.tar.gz"
+            echo "e2d37faee75e0df53b7321b00b67a7219fe78b4bf2bf26c06ab35e804d782cf5  /tmp/lexicon.tar.gz" | sha256sum -c -
+            tar -xzf /tmp/lexicon.tar.gz
+            rm -f .github/workflows/bootstrap.yml
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Add Lexicon vocabulary app"
+            git push origin HEAD:main
+          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
